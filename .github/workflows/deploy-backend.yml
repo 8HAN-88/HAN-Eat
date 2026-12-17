@@ -1,17 +1,9 @@
 name: Deploy Backend (api.haneat.app)
 
+# Auto-deploy on push is paused while the production server is offline.
+# To resume, restore the push trigger on main from this file's git history.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'backend/**'
-      - 'scripts/update_production_timeweb.sh'
-      - 'scripts/patch_nginx_realtime_sse.sh'
-      - 'scripts/deploy_on_server_console.sh'
-      - 'scripts/ensure_server_email_env.sh'
-      - 'scripts/ensure_prod_env.py'
-      - '.github/workflows/deploy-backend.yml'
 
 concurrency:
   group: deploy-backend
