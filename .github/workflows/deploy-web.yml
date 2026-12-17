@@ -7,20 +7,8 @@ on:
         description: 'Deploy tarball from GitHub release (skip build), e.g. web-deploy-latest'
         required: false
         default: ''
-  push:
-    branches: [main]
-    paths:
-      - 'lib/**'
-      - 'web/**'
-      - 'scripts/build_web_release.sh'
-      - 'scripts/prepare_web_root.sh'
-      - 'scripts/patch_web_cache_bust.sh'
-      - 'scripts/patch_web_service_worker.sh'
-      - 'scripts/patch_nginx_web_api_proxy.sh'
-      - 'scripts/check_web_build_artifacts.py'
-      - 'scripts/setup_nginx_haneat_web.sh'
-      - 'scripts/generate_web_pwa_icons.py'
-      - '.github/workflows/deploy-web.yml'
+# Auto-deploy on push is paused while the production server is offline.
+# To resume, restore the push trigger on main from this file's git history.
 
 concurrency:
   group: deploy-web
